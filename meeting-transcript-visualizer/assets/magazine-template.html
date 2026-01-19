@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[会议主题]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Han+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* 莫兰迪色彩系统 */
+            --morandi-cream: #F5F3EF;
+            --morandi-warm-gray: #E8E4DE;
+            --morandi-stone: #D4CFC6;
+            --morandi-taupe: #B8B0A4;
+            --morandi-dusty-rose: #C9B8B3;
+            --morandi-sage: #B5BFB0;
+            --morandi-dusty-blue: #A8B4BC;
+            --morandi-lavender: #B8B3C3;
+            --morandi-terracotta: #C4A99A;
+            --morandi-charcoal: #5A5652;
+            --morandi-deep: #3D3A37;
+            --morandi-text: #4A4744;
+            --morandi-text-light: #7A7672;
+            
+            /* 字体系统 */
+            --font-display: 'Playfair Display', 'Noto Serif SC', serif;
+            --font-body: 'Source Han Sans SC', -apple-system, sans-serif;
+            --font-serif: 'Noto Serif SC', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 300;
+            background-color: var(--morandi-cream);
+            color: var(--morandi-text);
+            line-height: 1.8;
+        }
+
+        /* ==================== 杂志封面 ==================== */
+        .magazine-cover {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .cover-left {
+            background: var(--morandi-deep);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+        }
+
+        .cover-left::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, var(--morandi-taupe), transparent);
+        }
+
+        .magazine-logo {
+            position: absolute;
+            top: 2rem;
+            left: 4rem;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            letter-spacing: 0.5em;
+            color: var(--morandi-taupe);
+        }
+
+        .cover-issue {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            color: var(--morandi-taupe);
+            margin-bottom: 2rem;
+        }
+
+        .cover-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            color: var(--morandi-cream);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .cover-title em {
+            font-style: italic;
+            color: var(--morandi-dusty-rose);
+        }
+
+        .cover-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--morandi-taupe);
+            line-height: 1.8;
+            max-width: 400px;
+        }
+
+        .cover-right {
+            background: var(--morandi-warm-gray);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+        }
+
+        .cover-toc {
+            margin-bottom: 3rem;
+        }
+
+        .toc-label {
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            color: var(--morandi-text-light);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: baseline;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--morandi-stone);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .toc-item:hover {
+            padding-left: 1rem;
+            background: rgba(255,255,255,0.5);
+        }
+
+        .toc-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--morandi-taupe);
+            width: 60px;
+            flex-shrink: 0;
+        }
+
+        .toc-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--morandi-deep);
+            margin-bottom: 0.25rem;
+        }
+
+        .toc-content p {
+            font-size: 0.85rem;
+            color: var(--morandi-text-light);
+        }
+
+        /* ==================== 嘉宾Hero区 ==================== */
+        .speaker-hero {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            min-height: 100vh;
+        }
+
+        .speaker-hero-left {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .section-tag {
+            position: absolute;
+            top: 4rem;
+            left: 4rem;
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            letter-spacing: 0.4em;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+        }
+
+        .speaker-large-name {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 400;
+            color: white;
+            line-height: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .speaker-large-title {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+        }
+
+        .speaker-hero-right {
+            background: var(--morandi-cream);
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--morandi-deep);
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .hero-quote::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -0.5rem;
+            font-size: 4rem;
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        .hero-context {
+            font-size: 0.95rem;
+            color: var(--morandi-text);
+            line-height: 1.9;
+            max-width: 500px;
+        }
+
+        /* ==================== 双栏内容块 ==================== */
+        .dual-column-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+        }
+
+        .column-content {
+            padding: 4rem;
+        }
+
+        .column-content.dark {
+            background: var(--morandi-deep);
+            color: var(--morandi-cream);
+        }
+
+        .column-content.light {
+            background: var(--morandi-warm-gray);
+        }
+
+        .block-label {
+            font-family: var(--font-display);
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            color: var(--morandi-taupe);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .column-content.dark .block-label {
+            color: var(--morandi-dusty-rose);
+        }
+
+        .block-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 400;
+            color: var(--morandi-deep);
+            line-height: 1.3;
+            margin-bottom: 1.5rem;
+        }
+
+        .column-content.dark .block-title {
+            color: var(--morandi-cream);
+        }
+
+        .block-text {
+            font-size: 0.95rem;
+            line-height: 1.9;
+            color: var(--morandi-text);
+        }
+
+        .column-content.dark .block-text {
+            color: rgba(245, 243, 239, 0.85);
+        }
+
+        .block-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .block-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(180, 176, 164, 0.3);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .block-list li::before {
+            content: '→';
+            flex-shrink: 0;
+        }
+
+        /* ==================== 全宽引用块 ==================== */
+        .full-quote-block {
+            padding: 6rem 4rem;
+            text-align: center;
+        }
+
+        .full-quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 400;
+            font-style: italic;
+            color: white;
+            line-height: 1.5;
+            max-width: 900px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .full-quote-author {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ==================== 数据统计条 ==================== */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--morandi-deep);
+        }
+
+        .stat-box {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-box:last-child {
+            border-right: none;
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            letter-spacing: 0.1em;
+        }
+
+        /* ==================== 三栏卡片 ==================== */
+        .triple-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--morandi-cream);
+        }
+
+        .card-block {
+            padding: 3rem;
+            border-right: 1px solid var(--morandi-stone);
+            transition: all 0.4s ease;
+        }
+
+        .card-block:last-child {
+            border-right: none;
+        }
+
+        .card-block:hover {
+            background: white;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--morandi-deep);
+            margin-bottom: 1rem;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--morandi-text);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-steps {
+            background: var(--morandi-warm-gray);
+            padding: 1rem;
+            border-radius: 4px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            color: var(--morandi-text);
+        }
+
+        .step-num {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .card-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .tool-tag {
+            padding: 4px 10px;
+            background: var(--morandi-cream);
+            border: 1px solid var(--morandi-stone);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--morandi-charcoal);
+        }
+
+        /* ==================== 趋势网格 ==================== */
+        .trends-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+        }
+
+        .trend-box {
+            padding: 3rem;
+            border: 1px solid var(--morandi-stone);
+            transition: all 0.4s ease;
+        }
+
+        .trend-box:hover {
+            background: white;
+            z-index: 1;
+            box-shadow: 0 20px 60px rgba(90, 86, 82, 0.15);
+        }
+
+        .trend-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .trend-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--morandi-deep);
+            margin-bottom: 0.75rem;
+        }
+
+        .trend-desc {
+            font-size: 0.9rem;
+            color: var(--morandi-text);
+            line-height: 1.8;
+        }
+
+        /* ==================== 瀑布流案例 ==================== */
+        .cases-masonry {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: minmax(200px, auto);
+            gap: 1px;
+            background: var(--morandi-stone);
+        }
+
+        .case-item {
+            background: var(--morandi-cream);
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .case-item:hover {
+            background: white;
+            z-index: 1;
+            box-shadow: 0 20px 60px rgba(90, 86, 82, 0.15);
+        }
+
+        .case-item.tall { grid-row: span 2; }
+        .case-item.wide { grid-column: span 2; }
+
+        .case-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            color: white;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .case-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: var(--morandi-deep);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .case-desc {
+            font-size: 0.9rem;
+            color: var(--morandi-text);
+            line-height: 1.8;
+        }
+
+        .case-highlight {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--morandi-warm-gray);
+            border-left: 3px solid;
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--morandi-charcoal);
+        }
+
+        /* ==================== 工具网格 ==================== */
+        .tools-table-block {
+            background: var(--morandi-deep);
+            padding: 4rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .tool-cell {
+            background: var(--morandi-deep);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .tool-cell:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .tool-category {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            color: var(--morandi-taupe);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-name {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--morandi-cream);
+            margin-bottom: 0.25rem;
+        }
+
+        .tool-note {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ==================== 总结区 ==================== */
+        .summary-hero {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            min-height: 60vh;
+            background: var(--morandi-charcoal);
+        }
+
+        .summary-left {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .summary-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            color: var(--morandi-cream);
+            line-height: 1.2;
+        }
+
+        .summary-right {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .summary-list {
+            list-style: none;
+        }
+
+        .summary-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 1rem;
+            color: rgba(255,255,255,0.8);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .summary-list li::before {
+            content: '→';
+            color: var(--morandi-taupe);
+            flex-shrink: 0;
+        }
+
+        .summary-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--morandi-warm-gray);
+        }
+
+        .summary-col {
+            padding: 3rem;
+            border-right: 1px solid var(--morandi-stone);
+        }
+
+        .summary-col:last-child {
+            border-right: none;
+        }
+
+        .summary-col-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--morandi-deep);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--morandi-taupe);
+        }
+
+        .summary-col ul {
+            list-style: none;
+        }
+
+        .summary-col li {
+            padding: 0.6rem 0;
+            font-size: 0.9rem;
+            color: var(--morandi-text);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .summary-col li::before {
+            content: '•';
+            color: var(--morandi-taupe);
+            flex-shrink: 0;
+        }
+
+        /* ==================== 结尾引用 ==================== */
+        .closing-quote {
+            padding: 6rem 4rem;
+            background: linear-gradient(135deg, var(--morandi-deep) 0%, var(--morandi-charcoal) 100%);
+            text-align: center;
+        }
+
+        .closing-quote-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 400;
+            font-style: italic;
+            color: var(--morandi-cream);
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+        }
+
+        .closing-quote-author {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--morandi-taupe);
+        }
+
+        /* ==================== 页脚 ==================== */
+        footer {
+            padding: 3rem 4rem;
+            background: var(--morandi-deep);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-left {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            color: var(--morandi-taupe);
+        }
+
+        .footer-right {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-right a {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-right a:hover {
+            color: white;
+        }
+
+        /* ==================== 响应式 ==================== */
+        @media (max-width: 1024px) {
+            .magazine-cover,
+            .speaker-hero,
+            .dual-column-block,
+            .summary-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .triple-cards,
+            .trends-grid,
+            .cases-masonry,
+            .summary-columns,
+            .tools-grid,
+            .stats-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .cover-left,
+            .cover-right,
+            .column-content,
+            .card-block {
+                padding: 2rem;
+            }
+
+            .case-item.tall,
+            .case-item.wide {
+                grid-row: span 1;
+                grid-column: span 1;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* ==================== 动画 ==================== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 
+    ==================== 使用说明 ====================
+    
+    1. 替换 [会议主题]、[日期]、[嘉宾名称] 等占位符
+    2. 为每位嘉宾分配不同的主题色：
+       - 嘉宾1: --morandi-dusty-rose
+       - 嘉宾2: --morandi-dusty-blue
+       - 嘉宾3: --morandi-sage
+       - 嘉宾4: --morandi-lavender
+       - 嘉宾5: --morandi-terracotta
+    3. 根据内容量调整布局组件的组合
+    4. 添加滚动动画类 fade-up 到需要动画的元素
+    
+    ==================== 组件列表 ====================
+    
+    封面：.magazine-cover
+    嘉宾Hero：.speaker-hero
+    双栏内容：.dual-column-block
+    全宽引用：.full-quote-block
+    数据统计：.stats-strip
+    三栏卡片：.triple-cards
+    趋势网格：.trends-grid
+    瀑布流案例：.cases-masonry
+    工具网格：.tools-table-block
+    总结区：.summary-hero + .summary-columns
+    结尾引用：.closing-quote
+    
+    -->
+
+    <!-- ==================== 杂志封面 ==================== -->
+    <section class="magazine-cover">
+        <div class="cover-left">
+            <div class="magazine-logo">MEETING · NOTES</div>
+            <p class="cover-issue">[日期] · [会议类型]</p>
+            <h1 class="cover-title">[会议<br/><em>主题</em>]</h1>
+            <p class="cover-subtitle">[会议简介，一句话描述会议的主要内容和价值]</p>
+        </div>
+        <div class="cover-right">
+            <div class="cover-toc">
+                <p class="toc-label">Contents</p>
+                <!-- 重复此块添加更多章节 -->
+                <a href="#speaker1" class="toc-item">
+                    <span class="toc-number">01</span>
+                    <div class="toc-content">
+                        <h3>[章节/嘉宾1标题]</h3>
+                        <p>[副标题/身份]</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 嘉宾1区域 ==================== -->
+    <section id="speaker1">
+        <!-- Hero区 - 使用嘉宾主题色作为左侧背景 -->
+        <div class="speaker-hero">
+            <div class="speaker-hero-left" style="background: var(--morandi-dusty-rose);">
+                <span class="section-tag">Speaker 01</span>
+                <h2 class="speaker-large-name">[姓名]</h2>
+                <p class="speaker-large-title">[职位/身份]<br/>[公司/组织]<br/>[其他背景信息]</p>
+            </div>
+            <div class="speaker-hero-right">
+                <p class="hero-quote" style="--quote-color: var(--morandi-dusty-rose);">[核心金句或观点]</p>
+                <p class="hero-context">[背景说明或观点展开]</p>
+            </div>
+        </div>
+
+        <!-- 双栏内容块 -->
+        <div class="dual-column-block">
+            <div class="column-content dark">
+                <p class="block-label">[标签]</p>
+                <h3 class="block-title">[观点标题]</h3>
+                <p class="block-text">[详细说明]</p>
+                <ul class="block-list">
+                    <li>[要点1]</li>
+                    <li>[要点2]</li>
+                </ul>
+            </div>
+            <div class="column-content light">
+                <p class="block-label">[标签]</p>
+                <h3 class="block-title">[观点标题]</h3>
+                <p class="block-text">[详细说明]</p>
+            </div>
+        </div>
+
+        <!-- 全宽引用块 - 使用嘉宾主题色渐变 -->
+        <div class="full-quote-block" style="background: linear-gradient(135deg, var(--morandi-dusty-rose) 0%, var(--morandi-terracotta) 100%);">
+            <p class="full-quote">[重要引用或核心观点]</p>
+            <p class="full-quote-author">— [来源]</p>
+        </div>
+
+        <!-- 数据统计条 -->
+        <div class="stats-strip">
+            <div class="stat-box">
+                <div class="stat-number" style="color: var(--morandi-dusty-rose);">[数据]</div>
+                <div class="stat-label">[标签]</div>
+            </div>
+            <!-- 重复添加更多数据 -->
+        </div>
+
+        <!-- 三栏案例卡片 -->
+        <div class="triple-cards">
+            <div class="card-block">
+                <div class="card-icon">[图标]</div>
+                <h4 class="card-title">[案例标题]</h4>
+                <p class="card-desc">[案例描述]</p>
+                <div class="card-steps">
+                    <div class="step-item">
+                        <span class="step-num" style="background: var(--morandi-dusty-rose);">1</span>
+                        <span>[步骤1]</span>
+                    </div>
+                    <!-- 重复添加更多步骤 -->
+                </div>
+                <div class="card-tools">
+                    <span class="tool-tag">[工具1]</span>
+                    <span class="tool-tag">[工具2]</span>
+                </div>
+            </div>
+            <!-- 重复添加更多卡片 -->
+        </div>
+    </section>
+
+    <!-- ==================== 总结区域 ==================== -->
+    <section id="summary">
+        <div class="summary-hero">
+            <div class="summary-left">
+                <h2 class="summary-title">核心<br/>总结</h2>
+            </div>
+            <div class="summary-right">
+                <ul class="summary-list">
+                    <li>[核心总结点1]</li>
+                    <li>[核心总结点2]</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="summary-columns">
+            <div class="summary-col">
+                <h4 class="summary-col-title">[分类1]</h4>
+                <ul>
+                    <li>[要点]</li>
+                </ul>
+            </div>
+            <!-- 重复添加更多列 -->
+        </div>
+
+        <div class="closing-quote">
+            <p class="closing-quote-text">[结尾金句]</p>
+            <p class="closing-quote-author">— [来源]</p>
+        </div>
+    </section>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer>
+        <div class="footer-left">[会议标识]</div>
+        <div class="footer-right">
+            <a href="#speaker1">[链接1]</a>
+            <a href="#summary">Summary</a>
+        </div>
+    </footer>
+
+    <script>
+        // 滚动动画
+        const fadeElements = document.querySelectorAll('.fade-up');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
